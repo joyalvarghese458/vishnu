@@ -7,7 +7,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  // LinkedinIcon,
   Globe,
   Award,
   Clock,
@@ -19,6 +18,8 @@ import {
   Film,
   ChevronUp,
   GraduationCap,
+  MessageCircle,
+  Briefcase,
 } from "lucide-react";
 
 // Custom hook for scroll animations
@@ -193,6 +194,46 @@ const Brush = (props: any) => (
   </svg>
 );
 
+// Instagram icon component (custom SVG)
+const InstagramIcon = (props: any) => (
+  <svg
+    {...props}
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+  </svg>
+);
+
+// LinkedIn icon component (custom SVG)
+const LinkedInIcon = (props: any) => (
+  <svg
+    {...props}
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+    <rect x="2" y="9" width="4" height="12"></rect>
+    <circle cx="4" cy="4" r="2"></circle>
+  </svg>
+);
+
 export default function Home() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -280,7 +321,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-6 py-3 bg-zinc-900 rounded-full text-white font-medium hover:bg-zinc-800 transition-all duration-300 border border-zinc-700"
               >
-                <Mail className="w-4 h-4" />
+                <LinkedInIcon className="w-4 h-4" />
                 LinkedIn
               </motion.a>
             </motion.div>
@@ -297,14 +338,42 @@ export default function Home() {
       >
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-sm text-zinc-400">
-            <motion.div whileHover={{ x: 3 }} className="flex items-center gap-2">
+            <motion.a 
+              whileHover={{ x: 3, color: "#ef4444" }} 
+              href="mailto:vishnucsudheesh2001@gmail.com"
+              className="flex items-center gap-2 hover:text-red-500 transition-colors duration-300 cursor-pointer"
+            >
               <Mail className="w-4 h-4 text-red-500" />
               <span>vishnucsudheesh2001@gmail.com</span>
-            </motion.div>
-            <motion.div whileHover={{ x: 3 }} className="flex items-center gap-2">
+            </motion.a>
+            <motion.a 
+              whileHover={{ x: 3, color: "#ef4444" }} 
+              href="tel:+919497663885"
+              className="flex items-center gap-2 hover:text-red-500 transition-colors duration-300 cursor-pointer"
+            >
               <Phone className="w-4 h-4 text-red-500" />
               <span>+91 9497663885</span>
-            </motion.div>
+            </motion.a>
+            <motion.a 
+              whileHover={{ x: 3, color: "#ef4444" }} 
+              href="https://wa.me/919497663885"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-red-500 transition-colors duration-300 cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 text-red-500" />
+              <span>WhatsApp</span>
+            </motion.a>
+            <motion.a 
+              whileHover={{ x: 3, color: "#ef4444" }} 
+              href="https://www.instagram.com/wishnu.c?igsh=MXZ6aHhsYjRtY3Uxdw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-red-500 transition-colors duration-300 cursor-pointer"
+            >
+              <InstagramIcon className="w-4 h-4 text-red-500" />
+              <span>Instagram</span>
+            </motion.a>
             <motion.div whileHover={{ x: 3 }} className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-red-500" />
               <span>Chalakudy, Thrissur, Kerala</span>
@@ -477,6 +546,68 @@ export default function Home() {
           ))}
         </div>
       </motion.div>
+
+      {/* Work With Me section */}
+      <SectionWrapper className="container mx-auto px-4 py-20">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Work <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent">With Me</span>
+            </h2>
+            <div className="w-20 h-1 bg-red-500 mx-auto rounded-full" />
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-center"
+          >
+            <p className="text-zinc-300 text-lg leading-relaxed mb-8">
+              Let's bring your creative vision to life! I'm available for freelance projects, collaborations, 
+              and full-time opportunities in VFX and graphic design.
+            </p>
+            
+            <div className="flex flex-wrap justify-center gap-4">
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                href="https://wa.me/919497663885"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3 bg-green-600 rounded-full text-white font-medium hover:bg-green-700 transition-all duration-300 shadow-lg shadow-green-600/25"
+              >
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp Me
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                href="https://www.instagram.com/wishnu.c?igsh=MXZ6aHhsYjRtY3Uxdw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full text-white font-medium hover:from-purple-700 hover:to-pink-700 transition-all duration-300 shadow-lg shadow-pink-600/25"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                Instagram
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                href="mailto:vishnucsudheesh2001@gmail.com"
+                className="flex items-center gap-2 px-6 py-3 bg-red-500 rounded-full text-white font-medium hover:bg-red-600 transition-all duration-300 shadow-lg shadow-red-500/25"
+              >
+                <Mail className="w-4 h-4" />
+                Email Me
+              </motion.a>
+            </div>
+          </motion.div>
+        </div>
+      </SectionWrapper>
 
       {/* Scroll to top button */}
       <AnimatePresence>
